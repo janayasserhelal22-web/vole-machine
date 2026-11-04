@@ -3,7 +3,7 @@
 #include"Enums.h"
 #include<cstdint>
 #include"Instruction.h"
-#include"AlU.h"
+#include"ALU.h"
 class Memory;
 class RegisterFile;
 class Screen;
