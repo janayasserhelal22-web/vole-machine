@@ -35,29 +35,29 @@ Instruction Instruction::fromBytes(uint8_t high, uint8_t low) {
     instruction.r = high & 0x0F;
 
     instruction.s = (low >> 4) & 0x0F;
-    instruction.t + low & 0x0F;
+    instruction.t = low & 0x0F;
 
     instruction.xy = low;
     return instruction;
 }
 
-bool Instrction::isValid() const {
+bool Instruction::isValid() const {
     switch (opcode) {
-        case 0x1;
-        case 0x2;
-        case 0x3;
-        case 0x5;
-        case 0x6;
-        case 0x7;
-        case 0x8;
-        case 0x9;
-        case 0xB;
+        case 0x1:
+        case 0x2:
+        case 0x3:
+        case 0x5:
+        case 0x6:
+        case 0x7:
+        case 0x8:
+        case 0x9:
+        case 0xB:
             return true;
-        case 0x4;
+        case 0x4:
             return r == 0;
-        case 0xA;
+        case 0xA:
             return s ==0;
-        case 0xC;
+        case 0xC:
             return r == 0 && s == 0 && t == 0;
 
         default:
