@@ -86,7 +86,7 @@ ExecutionStatus CPU::execute(){
         execHalt();
         break;
         default:
-        return ExceutionStatus::Invalid_Instruction;
+        return ExecutionStatus::Invalid_Instruction;
     }
     if(halted)return ExecutionStatus::Halted;
   return ExecutionStatus ::Running;
