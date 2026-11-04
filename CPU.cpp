@@ -88,14 +88,14 @@ ExecutionStatus CPU::execute(){
         default:
         return ExceutionStatus::Invalid_Instruction;
     }
-    if(halted)return ExceutionStatus::Halted;
+    if(halted)return ExecutionStatus::Halted;
   return ExecutionStatus ::Running;
 }
 
 //step
 ExecutionStatus CPU::step(){
-    if(halted || !fetch()) return ExceutionStatus::Halted;
-    if(!decode())return ExceutionStatus::Invalid_Instruction;
+    if(halted || !fetch()) return ExecutionStatus::Halted;
+    if(!decode())return ExecutionStatus::Invalid_Instruction;
 
  return execute();
 
