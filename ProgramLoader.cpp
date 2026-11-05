@@ -116,7 +116,7 @@ bool ProgramLoader::loadProgram(
         return false;
     }
 
-    std:: vector<uint8_t>programBytes;
+    std::vector<uint8_t>programBytes;
 
     std::string line;
     int lineNumber = 0;
@@ -125,7 +125,7 @@ bool ProgramLoader::loadProgram(
         lineNumber++;
 
         if (!parseLine(line, programBytes)) {
-            lastError += "At line" + std::to_string(lineNumber) + ".";
+            lastError += " At line " + std::to_string(lineNumber) + ".";
             return false;
         }
     }
