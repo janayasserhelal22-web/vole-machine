@@ -6,9 +6,11 @@ RegisterFile::RegisterFile(){
     clear();
 }
 uint8_t RegisterFile::read(uint8_t index )const{
+    if(!isValidIndex(index))return 0;
     return regs[index];
 }
 void RegisterFile::write(uint8_t index,uint8_t value){
+    if(!isValidIndex(index))return;
    regs[index]=value;
 }
 bool RegisterFile::isValidIndex(int index) const{
