@@ -3,7 +3,7 @@
 void CPU::execMove(){
     uint8_t r=registers.read(ir.getR());
     uint8_t s=ir.getS();
-    registers.write( S, r);
+    registers.write( s, r);
 }
 5RST s+tinto r
 void CPU::execAddInt(){
