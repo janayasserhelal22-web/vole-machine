@@ -49,7 +49,7 @@ bool ProgramLoader::parseLine(
     std::string instructionPart = line;
     std::size_t commentPosition = instructionPart.find(';');
 
-    if(commentposition != std::string::npos){
+    if(commentPosition != std::string::npos){
         instructionPart = instructionPart.substr(0, commentPosition);
     }
     
@@ -94,8 +94,8 @@ bool ProgramLoader::parseLine(
         return false;
     }
 
-    bytes.puch_back(static_cast<uint8_t>(highByte));
-    bytes.puch_back(static_cast<uint8_t>(lowByte));
+    bytes.push_back(static_cast<uint8_t>(highByte));
+    bytes.push_back(static_cast<uint8_t>(lowByte));
     return true;
 }
 
@@ -139,9 +139,9 @@ bool ProgramLoader::loadProgram(
         return false;
     }
 
-    int bytCount = static_cast<int>(programBytes.size());
+    int byteCount = static_cast<int>(programBytes.size());
     if (!validateProgramBounds(startAddress, byteCount)){
-        lastError = "Program exceeds the allowed memory area.":
+        lastError = "Program exceeds the allowed memory area.";
         return false;
     }
 
