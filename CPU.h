@@ -18,7 +18,7 @@ class CPU{
     Screen& screen;
     bool fetch();
     bool decode();
-    ExceutionStatus execute();
+    ExecutionStatus execute();
     void execLoadMem();
     void execLoadValue();
     void execStore();
@@ -34,7 +34,7 @@ class CPU{
 
 public:
 CPU( Memory& memory,RegisterFile& registers,Screen & screen);
-ExceutionStatus step();
+ExecutionStatus step();
 void resetForProgram(uint8_t startAddress);
 bool setPC(uint8_t startAddress);
 uint8_t getPC() const;
