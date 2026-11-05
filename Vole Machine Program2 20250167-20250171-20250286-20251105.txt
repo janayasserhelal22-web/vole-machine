@@ -1,0 +1,32 @@
+CS213—A2-Vole machine programs 
+Section37,38
+20250167-20250171-20250286-20251105
+
+
+
+;-----------------------------------------------
+; Vole Machine Program 2: Sequential Values, Logical Operations, and Screen Output
+; Purpose: Load sequential values into registers,
+; display their contents, perform logical and arithmetic operations,
+; display the results, and halt execution.
+; -----------------------------------------------
+
+2003 ; Load value 03 into register 0
+30FF ; Store register 0 to screen
+2102 ; Load value 02 into register 1
+31FF ; Store register 1 to screen
+2201 ; Load value 01 into register 2
+32FF ; Store register 2 to screen
+2300 ; Load value 00 into register 3
+33FF ; Store register 3 to screen
+
+9400 ; XOR registers R0 and R0 -> R4 = 00
+34FF ; Store register 4 to screen
+8502 ; AND registers R0 and R2 -> R5 = 01
+35FF ; Store register 5 to screen
+5613 ; Add registers R1 and R3 -> R6 = 02
+36FF ; Store register 6 to screen
+9756 ; XOR registers R5 and R6 -> R7 = 03
+37FF ; Store register 7 to screen
+
+C000 ; Halt program execution (Stop)
