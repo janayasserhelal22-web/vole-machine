@@ -84,7 +84,7 @@ ExecutionStatus CPU::execute(){
         execRotate();
         break;
          case 0xB:
-        execJump();
+       if( ! execJump()) return ExecutionStatus::Invalid_Address;
         break;
          case 0xC:
         execHalt();
