@@ -2,7 +2,11 @@
 #include"Memory.h"
 #include"RegisterFile.h"
 #include"Screen.h"
-CPU::CPU(Memory& memory,RegisterFile& registers,Screen& screen):pc(0),ir(Instruction::fromBytes(0,0)),halted(false),memory(memory),
+CPU::CPU(Memory& memory,RegisterFile& registers,Screen& screen)
+:pc(0),ir(Instruction::fromBytes(0,0)),
+alu()
+,memory(memory),
+halted(false),
 registers(registers),screen (screen){}
 /// Set PC
 void CPU::resetForProgram(uint8_t startAddress){
