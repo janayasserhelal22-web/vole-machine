@@ -1,0 +1,32 @@
+CS213—A2-Vole machine programs 
+Section37,38
+20250167-20250171-20250286-20251105
+
+
+
+; Vole Machine Program 1: Arithmetic and Logic Demo
+; Purpose: Load values, perform arithmetic and logical operations,
+; and display results on the screen.
+; -----------------------------------------------
+
+200A ; Load immediate value 10 (0A in hex) into register 0
+2105 ; Load immediate value 05 into register 1
+5201 ; Add R0 and R1, and store the result in R2 (Two's complement = 15 (0F in hex))
+32FF ; Display the contents of R2 on the screen (address FF)
+
+2303 ; Load immediate value 03 into register 3
+7433 ; OR R3 and R3, and store the result in R4 (Result = 03)
+8534 ; AND R3 and R4, and store the result in R5 (Result = 03)
+9634 ; XOR R3 and R4, and store the result in R6 (Result = 00)
+36FF ; Display the contents of R6 on the screen (address FF)
+
+A002 ; Rotate the contents of R0 two positions to the right
+30FF ; Display the contents of R0 on the screen (address FF)
+
+4007 ; Copy the contents of R0 into R7
+37FF ; Display the contents of R7 on the screen (address FF)
+
+C000 ; Halt program execution
+
+
+
