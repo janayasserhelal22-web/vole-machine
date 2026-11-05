@@ -29,7 +29,7 @@ class CPU{
     void execAnd();
     void execXor();
     void execRotate();
-    void execJump();
+    bool execJump();
     void execHalt();
 
 public:
