@@ -166,7 +166,7 @@ void CPU::execAddFloat(){
 }
 //BRXY r=r0 xy
 
-void CPU::execJump(){
+bool CPU::execJump(){
   
     if(registers.read(ir.getR())==registers.read(0)){
         setPC(ir.getXY());
