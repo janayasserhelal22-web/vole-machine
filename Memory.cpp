@@ -24,7 +24,7 @@ bool Memory::loadBytes(uint8_t startAddress,const std::vector<uint8_t>& bytes){
     int start=static_cast<int>(startAddress);
     int s=static_cast<int>(bytes.size());
     int end=start+s;
-    if (start % 2!= 0 || start>=255 || end>255 ){
+    if (start % 2!= 0 || start>=0xFD || end>0XFE){
        return false; 
     }
     for(int i=0;i<s;i++){
