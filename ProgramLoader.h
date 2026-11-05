@@ -5,16 +5,16 @@
 #include <vector>
 #include <cstdint>
 
-#include <Memory.h>
+#include "Memory.h"
 
 class ProgramLoader {
     private:
-    Memory& memory:
+    Memory& memory;
     std::string lastError;
 
-    bool validateStartAddress(int startAddess) const;
+    bool validateStartAddress(int startAddress) const;
 
-    bool valideateProgramBounds(
+    bool validateProgramBounds(
         int startAddress,
         int byteCount
     ) const;
