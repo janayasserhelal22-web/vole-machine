@@ -5,7 +5,7 @@ void CPU::execMove(){
     uint8_t s=ir.getS();
     registers.write( s, r);
 }
-5RST s+tinto r
+//5RST s+tinto r
 void CPU::execAddInt(){
    uint8_t x=registers.read(ir.getS());
    uint8_t y= registers.read(ir.getT());
@@ -14,7 +14,7 @@ void CPU::execAddInt(){
    registers.write(r,sum) ;
 
 }
-6RST  
+//6RST  
 void CPU::execAddFloat(){
     uint8_t s=registers.read(ir.getS());
     uint8_t t= registers.read(ir.getT());
@@ -23,7 +23,7 @@ void CPU::execAddFloat(){
     registers.write(r,result);
 
 }
-BRXY r=r0 xy
+//BRXY r=r0 xy
 
 void CPU::execJump(){
   
@@ -32,7 +32,7 @@ void CPU::execJump(){
     }
    
 }
-c000
+//c000
 
 void CPU::execHalt(){
     halted=1;
