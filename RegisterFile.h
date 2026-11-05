@@ -15,6 +15,6 @@ public:
     void write( uint8_t index,uint8_t value);
     bool isValidIndex(int index)const;
     void clear();
-    string asString()const;
+    std::string asString()const;
 };
 #endif
