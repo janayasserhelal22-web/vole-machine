@@ -15,7 +15,7 @@ void CPU::resetForProgram(uint8_t startAddress){
     
 }
 bool CPU::setPC(uint8_t startAddress){
-   if(startAddress%2!=0 || startAddress>= 0xFF)
+   if(startAddress%2!=0 || startAddress>= 0xFC)
     return false;
 
     pc=startAddress;
