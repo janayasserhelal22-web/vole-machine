@@ -1,100 +1,90 @@
-void CPU::execOr() {
-    uint8_t s = registers.read(ir.getS());
-    uint8_t t = registers.read(ir.getT());
-    registers.write(ir.getR(), alu.bitOR(s, t));
+#include "Instruction.h"
+#include "HexUtils.h"
+
+Instruction::Instruction()
+    : raw("0000"), opcode(0), r(0), s(0), t(0), xy(0)
+{
 }
 
-void CPU::execAnd() {
-    uint8_t s = registers.read(ir.getS());
-    uint8_t t = registers.read(ir.getT());
-    registers.write(ir.getR(), alu.bitAnd(s, t));
-}
+Instruction Instruction::fromRaw (const std::string& raw) {
+    Instruction instruction;
 
-void CPU::execXor() {
-    uint8_t s = registers.read(ir.getS());
-    uint8_t t = registers.read(ir.getT());
-    registers.write(ir.getR(), alu.bitXor(s, t));
-}
-//Instruction 1 _ Load from Memory
-void CPU::execLoadMem() {
-    uint8_t r = ir.getR();
-    uint8_t xy = ir.getXY();
-
-    uint8_t value = memory.read(xy);
-
-    registers.write(r, value);
-}
-
-//Instruction 2 _ Load Immediate
-void CPU::execLoadValue() {
-    uint8_t r = ir.getR();
-    uint8_t value = ir.getXY();
-
-    registers.write(r, value);
-}
-
-//Instruction 3 _ Store (whatever it is stored in memory "30XY" or desplayed on the screen "30FF")
-void CPU::execStore() {
-    uint8_t r = ir.getR();
-    uint8_t xy = ir.getXY();
-
-    uint8_t value = registers.read(r);
-
-    if (xy == 0xFF) {
-        screen.display(value);
+    if (raw.size() != 4 || !string_hex(raw)) {
+        instruction.raw = raw;
+        return instruction;
     }
-    else {
-        memory.write(xy, value);
+
+    int high;
+    int low;
+
+    hex_to_byte(raw.substr(0, 2), high);
+    hex_to_byte(raw.substr(2, 2), low);
+
+    return fromBytes(
+        static_cast<uint8_t>(high),
+        static_cast<uint8_t>(low)
+    );
+}
+
+Instruction Instruction::fromBytes(uint8_t high, uint8_t low) {
+    Instruction instruction;
+
+    instruction.raw = byte_to_hex(high) + byte_to_hex(low);
+
+    instruction.opcode = (high >> 4) & 0x0F;
+    instruction.r = high & 0x0F;
+
+    instruction.s = (low >> 4) & 0x0F;
+    instruction.t = low & 0x0F;
+
+    instruction.xy = low;
+    return instruction;
+}
+
+bool Instruction::isValid() const {
+    switch (opcode) {
+        case 0x1:
+        case 0x2:
+        case 0x3:
+        case 0x5:
+        case 0x6:
+        case 0x7:
+        case 0x8:
+        case 0x9:
+        case 0xB:
+            return true;
+        case 0x4:
+            return r == 0;
+        case 0xA:
+            return s ==0;
+        case 0xC:
+            return r == 0 && s == 0 && t == 0;
+
+        default:
+            return false;
     }
 }
 
-//Instruction A _ Rotate Right
-void CPU::execRotate() {
-    uint8_t r = ir.getR();
-    uint8_t count = ir.getT();
-    
-    uint8_t value = registers.read(r);
-    uint8_t result = alu.rotateRight(value, count);
-
-    registers.write(r, result);
+uint8_t Instruction::getOpcode() const {
+    return opcode;
 }
 
-void CPU::execMove(){
-    uint8_t r=registers.read(ir.getR());
-    uint8_t s=ir.getS();
-    registers.write( S, r);
-}
-//5RST s+tinto r
-
-void CPU::execAddInt(){
-   uint8_t x=registers.read(ir.getS());
-   uint8_t y= registers.read(ir.getT());
-   int r=ir.getR();
-   uint8_t sum = x+y;
-   registers.write(r,sum) ;
-
+uint8_t Instruction::getR() const {
+    return r;
 }
 
-//6RST  
-void CPU::execAddFloat(){
-    uint8_t s=registers.read(ir.getS());
-    uint8_t t= registers.read(ir.getT());
-    uint8_t r=ir.getR();
-    uint8_t result=alu.addFloat(s,t);;
-    registers.write(r,result);
-
+uint8_t Instruction::getS() const {
+    return s;
 }
 
-//BRXY r=r0 xy
-void CPU::execJump(){
-  
-    if(registers.read(ir.getR())==registers.read(0)){
-        setPC(ir.getXY());
-    }
-   
+uint8_t Instruction::getT() const {
+    return t;
 }
 
-//c000
-void CPU::execHalt(){
-    halted=1;
+uint8_t Instruction::getXY() const {
+    return xy;
+}
+
+std::string Instruction::toString() const {
+    return raw;
 }
