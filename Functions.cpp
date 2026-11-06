@@ -1,9 +1,9 @@
 
 
 void CPU::execMove(){
-    uint8_t r=registers.read(ir.getR());
-    uint8_t s=ir.getS();
-    registers.write( s, r);
+    uint8_t s=registers.read(ir.getS());
+    uint8_t t=ir.getT();
+    registers.write( t,s);
 }
 //5RST s+tinto r
 void CPU::execAddInt(){
@@ -25,12 +25,12 @@ void CPU::execAddFloat(){
 }
 //BRXY r=r0 xy
 
-void CPU::execJump(){
+bool CPU::execJump(){
   
     if(registers.read(ir.getR())==registers.read(0)){
         setPC(ir.getXY());
     }
-   
+   return true;
 }
 //c000
 
