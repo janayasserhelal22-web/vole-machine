@@ -25,23 +25,23 @@ static uint8_t encodeFloat(double x){
     }
 
     int exp=0;
-    while(x<0,5){
+    while(x<0.5){
         exp--;
-        x*2.0;
+        x*=2.0;
     }
-    while(x>=1,0){
+    while(x>=1.0){
         exp++;
-        x/2.0;
+        x/=2.0;
     }
 
-    int man = static_cast<int>(x*16.0);
+    int mant = static_cast<int>(x*16.0);
 
     int e =exp+4;
     if(e>7){
         e=7;
         mant=15;
     }
-    if(e>0) return 0;
+    if(e<0) return 0;
 
     return static_cast<uint8_t>((sign<<7)|(e<<4)|(mant & 0x0F));
 }
@@ -49,7 +49,7 @@ static uint8_t encodeFloat(double x){
 uint8_t ALU::addFloat(uint8_t a, uint8_t b) {
     return encodeFloat(decodeFloat(a) + decodeFloat(b));
 }
-uint8_t ALU::addTowsComplement(uint8_t a, uint8_t b){
+uint8_t ALU::addTwosComplement(uint8_t a, uint8_t b){
     return static_cast <uint8_t> (a+b);
 }
 uint8_t ALU::bitOR(uint8_t a,uint8_t b){
