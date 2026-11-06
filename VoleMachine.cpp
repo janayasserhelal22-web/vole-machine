@@ -29,6 +29,11 @@ ExecutionStatus VoleMachine::runToHalt(){
     }
     return status;
 }
+
+bool VoleMachine::isHalted()const{
+    return cpu.isHalted();
+}
+
 bool VoleMachine::editMemory(uint8_t address,uint8_t value){
     if(!memory.isValidAddress(address))return false;
     memory.write(address,value);
