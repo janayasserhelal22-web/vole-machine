@@ -10,7 +10,7 @@ void CPU::execAddInt(){
    uint8_t x=registers.read(ir.getS());
    uint8_t y= registers.read(ir.getT());
    int r=ir.getR();
-   uint8_t sum = alu.addTowsComplement(x,y);
+   uint8_t sum = alu.addTwosComplement(x,y);
    registers.write(r,sum) ;
 
 }
