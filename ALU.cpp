@@ -1,7 +1,7 @@
 //ALU.cpp
 
 #include "ALU.h"
-#include <cmath)
+#include <cmath>
 using namespace std;
 
 static double decodeFloat(uint8_t sum){
