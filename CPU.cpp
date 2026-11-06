@@ -141,17 +141,19 @@ void CPU::execStore() {
 }
 
 
+
+
 void CPU::execMove(){
-    uint8_t r=registers.read(ir.getR());
-    uint8_t s=ir.getS();
-    registers.write( s, r);
+    uint8_t s=registers.read(ir.getS());
+    uint8_t t=ir.getT();
+    registers.write( t,s);
 }
 //5RST s+tinto r
 void CPU::execAddInt(){
    uint8_t x=registers.read(ir.getS());
    uint8_t y= registers.read(ir.getT());
    int r=ir.getR();
-   uint8_t sum = x+y;
+   uint8_t sum = alu.addTwosComplement(x,y);
    registers.write(r,sum) ;
 
 }
@@ -171,13 +173,14 @@ bool CPU::execJump(){
     if(registers.read(ir.getR())==registers.read(0)){
         setPC(ir.getXY());
     }
-   
+   return true;
 }
 //c000
 
 void CPU::execHalt(){
-    halted=1;
+    halted=true;
 }
+
 void CPU::execOr() {
     uint8_t s = registers.read(ir.getS());
     uint8_t t = registers.read(ir.getT());
