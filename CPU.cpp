@@ -162,7 +162,7 @@ void CPU::execAddFloat(){
     uint8_t s=registers.read(ir.getS());
     uint8_t t= registers.read(ir.getT());
     uint8_t r=ir.getR();
-    uint8_t result=alu.addFloat(s,t);;
+    uint8_t result=alu.addFloat(s,t);
     registers.write(r,result);
 
 }
@@ -171,7 +171,7 @@ void CPU::execAddFloat(){
 bool CPU::execJump(){
   
     if(registers.read(ir.getR())==registers.read(0)){
-        setPC(ir.getXY());
+       return setPC(ir.getXY());
     }
    return true;
 }
