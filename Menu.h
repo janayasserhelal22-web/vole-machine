@@ -1,5 +1,5 @@
 #ifndef MENU_H
-#define Menu_h
+#define MENU_H
 
 #include<string>
 #include<cstdint>
