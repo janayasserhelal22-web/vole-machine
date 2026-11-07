@@ -50,8 +50,7 @@ void Menu::start(){
 }
 int Menu::readChoice() const{
     string line;
-   getline(cin,line);
-   string clean;
+   if(!getline(cin,line))return 0;;
    if(line.size()!=1|| line[0]<'0'||line [0]>'9')return -1;
        return line[0]-'0';
 }
