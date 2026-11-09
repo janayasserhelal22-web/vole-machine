@@ -171,5 +171,7 @@ Example program file (add_test.txt):
 8. LINKS
 ---------------------------------------------------------------------
   Video 1 (AI design process) : https://drive.google.com/file/d/1ySzV7M7pAOugnU0R71cTkosg6benIeUW/view?usp=drivesdk
+  
   Video 2 (GUI explanation)   : https://drive.google.com/file/d/1AbMk-UsHRBX8BpYA6JzP8OoWoKhBjSh5/view?usp=drivesdk
+  
   GitHub repository           : https://github.com/janayasserhelal22-web/vole-machine
