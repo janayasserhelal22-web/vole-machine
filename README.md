@@ -1,6 +1,5 @@
 
 Vole Machine Simulator  -  C++ OOP + Qt GUI
-
 =====================================================================
 
 Course  : CS213 - Object-Oriented Programming
@@ -12,7 +11,7 @@ Team members:
   2. Jessica Sabry (Team leader) -  20250171
   3. Salma Adly                 -  20250286
   4. Jana Yasser                -  20251105
-=====================================================================
+
 
 
 
