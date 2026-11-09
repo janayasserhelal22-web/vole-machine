@@ -1,6 +1,8 @@
 
  Vole Machine Simulator  -  C++ OOP + Qt GUI
 
+=====================================================================
+
 Course  : CS213 - Object-Oriented Programming
 Section : S37 / S38
 Doctor  : Dr. Mohammad El-Ramly
