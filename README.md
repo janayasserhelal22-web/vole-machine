@@ -1,8 +1,5 @@
-=====================================================================
+
  Vole Machine Simulator  -  C++ OOP + Qt GUI
- CS213 - Assignment 2 - Part 3
- Faculty of Computers and Artificial Intelligence (FCAI)
-=====================================================================
 
 Course  : CS213 - Object-Oriented Programming
 Section : S37 / S38
